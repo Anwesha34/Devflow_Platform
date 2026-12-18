@@ -122,8 +122,8 @@ devflow-platform/
 
 ### 1. Clone and install dependencies
 ```bash
-git clone <your-github-repo-url>
-cd devflow-platform
+git clone https://github.com/Anwesha34/Devflow_Platform.git
+cd Devflow_Platform
 
 # Backend dependencies
 cd backend
