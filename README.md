@@ -181,10 +181,10 @@ Import `postman/DevFlow.postman_collection.json` into Postman, run **Auth - Logi
 ![Auth Page](docs/auth.jpg)
 
 ### Kanban Board, Filters & Workspace Analytics
-![Dashboard](docs/dashboard.jpg)
+![Dashboard](docs/dashboard.jpeg)
 
 ### Bug Lifecycle Workflow, Comments & Activity History
-![Bug Detail](docs/bug-lifecycle.jpg)
+![Bug Detail](docs/bug-lifecycle.jpeg)
 
 ---
 
