@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "DevFlow API Collection",
+    "description": "Postman collection for testing DevFlow authentication, projects, issue/bug lifecycle, comments, and analytics.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "projectId", "value": "" },
+    { "key": "issueId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Annasha Das\",\n  \"email\": \"annasha@devflow.dev\",\n  \"password\": \"DemoPass123!\",\n  \"role\": \"tech_lead\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"annasha@devflow.dev\",\n  \"password\": \"DemoPass123!\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Projects - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/projects"
+      }
+    },
+    {
+      "name": "Projects - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"DevFlow Core\",\n  \"key\": \"DEV\",\n  \"description\": \"Core issue and bug tracking platform\",\n  \"repoUrl\": \"https://github.com/annasha/devflow-platform\"\n}"
+        },
+        "url": "{{baseUrl}}/projects"
+      }
+    },
+    {
+      "name": "Issues - Create Bug Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"title\": \"Auth token refresh fails under clock drift\",\n  \"description\": \"JWT verify rejects valid tokens when node clock drifts +5s.\",\n  \"type\": \"bug\",\n  \"priority\": \"critical\",\n  \"severity\": \"critical\",\n  \"environment\": \"production\",\n  \"stepsToReproduce\": \"1. Trigger token check with +6s skew\\n2. Observe 401\",\n  \"labels\": [\"auth\", \"security\"]\n}"
+        },
+        "url": "{{baseUrl}}/issues"
+      }
+    },
+    {
+      "name": "Issues - Transition Bug Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in_progress\"\n}"
+        },
+        "url": "{{baseUrl}}/issues/{{issueId}}"
+      }
+    },
+    {
+      "name": "Issues - Add Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"body\": \"Reproduced locally and preparing fix PR.\"\n}"
+        },
+        "url": "{{baseUrl}}/issues/{{issueId}}/comments"
+      }
+    },
+    {
+      "name": "Issues - Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/issues/analytics"
+      }
+    }
+  ]
+}
